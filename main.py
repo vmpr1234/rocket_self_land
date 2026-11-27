@@ -28,12 +28,10 @@ def free_fall_sim():
 t_s = free_fall_sim()
 print("Simulating free fall...")
 time.sleep(1)
-print(f"{t_s:.2f} seconds")
+print(f"Free fall: {t_s:.2f} seconds | Rocket descent: {(t_s + 2):.2f} seconds")
 time.sleep(1)
-print(f"Total time for rocket descent: {(t_s + 2):.2f} seconds")
-
 # total free fall time for any height inputed
-tfft = t_s + 2
+tfft = t_s + 5
 
 # Calculate values for upward thrust switch
 # switch-on-time = 2 * h_0 / (a * T)
@@ -82,8 +80,8 @@ while height >= 0:
         speed -= a_thrust * dt
     if sop - 1 <= height <= sop + 1:
         print("Thrusters go!")
-    if height < 90 and speed < 1:
-        break
+    # if height < 90 and speed < 1:
+    #     break
     if height < 0:
         break
     print(f"{t:.2f} seconds | {height:.2f} meters | {speed:.2f} m/s")
@@ -93,4 +91,4 @@ if speed > 3:
     print("pOooOOoooOOooOF. RocKet bLEw uP!!!!")
 
 if speed < 3:
-    print("Boom, hit the ground!")
+    print("Landed on the ground!")
