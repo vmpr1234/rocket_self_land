@@ -1,22 +1,39 @@
 import time
 
-braking_time = 5.5 - 3.71
-
-height = 1000  # metres
 speed = 0.0      # metres per second
 grav = 9.8
-dt = 0.005   # each step takes this many seconds
+dt = 0.0025   # each step takes this many seconds
 thrust = 0
 t = 0
 mass = 2
 # total free fall time
 # 5.5 for 100m | 14.25 for 1km
-tfft = 0
 
-if height == 100:
-    tfft = 5.5
-else:
-    tfft = 16
+height_input = input("Drop height: ")
+
+height = float(height_input)
+
+def free_fall_sim():
+    t_s = t
+    h = height
+    v = speed
+    while h >= 0:
+        v += grav * dt
+        h -= v * dt
+        t_s += dt
+        if h <= 0:
+            break
+    return t_s
+
+t_s = free_fall_sim()
+print("Simulating free fall...")
+time.sleep(1)
+print(f"{t_s:.2f} seconds")
+time.sleep(1)
+print(f"Total time for rocket descent: {(t_s + 2):.2f} seconds")
+
+# total free fall time for any height inputed
+tfft = t_s + 2
 
 # Calculate values for upward thrust switch
 # switch-on-time = 2 * h_0 / (a * T)
@@ -25,9 +42,9 @@ sot = 2 * height / (grav * tfft)
 sop = height - 0.5 * grav * (sot)**2
 # switch-on-vel = a * t
 sov = grav * sot
-# Braking time 
+# Total braking time 
 braking_time = tfft - sot
-# Net decelaration needed for 32.5m/sop
+# Net decelaration needed for stop
 a_net = sov / braking_time
 # thrust needed upwards
 a_thrust = a_net + grav
@@ -72,9 +89,8 @@ while height >= 0:
     print(f"{t:.2f} seconds | {height:.2f} meters | {speed:.2f} m/s")
     time.sleep(dt)
 
-
-if speed > 2:
+if speed > 3:
     print("pOooOOoooOOooOF. RocKet bLEw uP!!!!")
 
-if speed < 2:
+if speed < 3:
     print("Boom, hit the ground!")
